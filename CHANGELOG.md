@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.9.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -46,6 +50,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+- Non-blocking Keycloak health check in readiness endpoint: service remains ready when database is healthy even if Keycloak is unreachable
+
+### Fixed
+- (none for this checkpoint)
 
 ### Added
 - Initial project structure and configuration
