@@ -42,11 +42,11 @@ async def readiness_check(db: AsyncSession = Depends(get_db)) -> ReadyResponse:
                 if resp.status_code == 200:
                     checks["keycloak"] = "ok"
                 else:
+                    # Keycloak unhealthy: report but don't block readiness
                     checks["keycloak"] = f"unhealthy: {resp.status_code}"
-                    all_ready = False
         except Exception as e:
-            checks["keycloak"] = f"failed: {e}"
-            all_ready = False
+            # Keycloak unreachable: report but don't block readiness
+            checks["keycloak"] = f"unreachable: {str(e)[:80]}"
     else:
         checks["keycloak"] = "skipped (demo mode)"
 
