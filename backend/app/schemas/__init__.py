@@ -54,3 +54,7 @@ class LogoutResponse(BaseModel):
 class ErrorResponse(BaseModel):
     detail: str
     code: Optional[str] = None
+
+
+# Embedding collection schemas
+from app.schemas.embedding_collection import EmbeddingCollectionCreate, EmbeddingCollectionResponse  # noqa: F401
