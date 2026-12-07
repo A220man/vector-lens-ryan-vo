@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.11.1 — work-in-progress checkpoint
+
+### Added
+- Embedding collection test suite (`backend/tests/test_embedding_collection.py`)
+  - `test_embedding_collection_vector_stats_property`: Validates `EmbeddingCollectionResponse.vector_stats` property
+  - `test_embedding_collection_create_schema`: Validates `EmbeddingCollectionCreate` schema with full and minimal payloads
+
+### Fixed
+- (none for this checkpoint)
+
 ## 1.11.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -56,11 +70,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Embedding collection model and API endpoints (embedding_collection model, create/list routes)
-- FastAPI embeddings router with `/api/embeddings/create` and `/api/embeddings/collections` endpoints
-- Pydantic schemas for embedding collection creation and response
-- Updated main application to include embeddings API router
-- Updated models and schemas packages with new exports
+- Embedding collection test suite (`backend/tests/test_embedding_collection.py`)
+  - `test_embedding_collection_vector_stats_property`: Validates `EmbeddingCollectionResponse.vector_stats` property
+  - `test_embedding_collection_create_schema`: Validates `EmbeddingCollectionCreate` schema with full and minimal payloads
 
 ### Fixed
 - (none for this checkpoint)
