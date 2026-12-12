@@ -1,8 +1,21 @@
 # Changelog
 
+## 1.13.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.12.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.12.1 — work-in-progress checkpoint
+
+### Added
+- `EmbeddingCollectionUpdate` schema in `backend/app/schemas/embedding_collection.py`
+- PUT `/api/embeddings/collections/{collection_id}` update endpoint in `backend/app/api/embeddings.py`
+
+### Fixed
+- (none for this checkpoint)
 
 ## 1.11.1 — work-in-progress checkpoint
 

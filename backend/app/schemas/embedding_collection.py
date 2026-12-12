@@ -11,6 +11,13 @@ class EmbeddingCollectionCreate(BaseModel):
     file_format: Optional[str] = Field(None, max_length=50, description="File format (npy, nparquet, json)")
 
 
+class EmbeddingCollectionUpdate(BaseModel):
+    name: Optional[str] = Field(None, min_length=1, description="Collection name")
+    description: Optional[str] = Field(None, max_length=500, description="Optional description")
+    vector_dimension: Optional[int] = Field(None, ge=1, description="Vector dimension size")
+    format: Optional[str] = Field(None, max_length=50, description="File format (npy, nparquet, json)")
+
+
 class EmbeddingCollectionResponse(BaseModel):
     id: UUID
     name: str

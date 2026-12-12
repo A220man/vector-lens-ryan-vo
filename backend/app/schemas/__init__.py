@@ -57,4 +57,4 @@ class ErrorResponse(BaseModel):
 
 
 # Embedding collection schemas
-from app.schemas.embedding_collection import EmbeddingCollectionCreate, EmbeddingCollectionResponse  # noqa: F401
+from app.schemas.embedding_collection import EmbeddingCollectionCreate, EmbeddingCollectionResponse, EmbeddingCollectionUpdate  # noqa: F401
