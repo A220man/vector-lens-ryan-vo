@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, update
 from typing import List
 from uuid import UUID
 import json
@@ -8,7 +8,7 @@ import json
 from app.core.config import get_settings
 from app.core.database import get_db
 from app.models import EmbeddingCollection
-from app.schemas import EmbeddingCollectionCreate, EmbeddingCollectionResponse
+from app.schemas import EmbeddingCollectionCreate, EmbeddingCollectionResponse, EmbeddingCollectionUpdate
 
 router = APIRouter(prefix="/api/embeddings", tags=["embeddings"])
 settings = get_settings()
@@ -49,3 +49,30 @@ async def list_embedding_collections(
         EmbeddingCollectionResponse.model_validate(c)
         for c in collections
     ]
+
+
+@router.put(
+    "/collections/{collection_id}",
+    response_model=EmbeddingCollectionResponse,
+)
+async def update_embedding_collection(
+    collection_id: UUID,
+    payload: EmbeddingCollectionUpdate,
+    db: AsyncSession = Depends(get_db),
+) -> EmbeddingCollectionResponse:
+    """Update an embedding collection."""
+    # Check if collection exists
+    result = await db.execute(select(EmbeddingCollection).where(EmbeddingCollection.id == collection_id))
+    collection = result.scalar_one_or_none()
+    if collection is None:
+        raise HTTPException(status_code=404, detail="Embedding collection not found")
+    
+    # Apply updates
+    update_data = payload.model_dump(exclude_unset=True)
+    for key, value in update_data.items():
+        setattr(collection, key, value)
+    
+    db.add(collection)
+    await db.commit()
+    await db.refresh(collection)
+    return EmbeddingCollectionResponse.model_validate(collection)
