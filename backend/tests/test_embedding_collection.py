@@ -68,3 +68,17 @@ def test_embedding_collection_create_schema():
     minimal = EmbeddingCollectionCreate(name="minimal")
     assert minimal.name == "minimal"
     assert minimal.vector_dimension == 384  # default
+
+def test_embedding_collection_model_vector_stats_property():
+    """Test EmbeddingCollection model vector_stats property."""
+    from app.models import EmbeddingCollection
+    
+    collection = EmbeddingCollection(
+        name="test_model",
+        description=None,
+        vector_dimension=768,
+        vector_count=5,
+        user_id=uuid.uuid4(),
+    )
+    stats = collection.vector_stats
+    assert stats == {"total_vectors": 5, "dimension": 768}
