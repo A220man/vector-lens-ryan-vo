@@ -36,3 +36,10 @@ class EmbeddingCollection(Base, TimestampMixin):
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }
+
+    @property
+    def vector_stats(self) -> dict:
+        return {
+            "total_vectors": self.vector_count,
+            "dimension": self.vector_dimension,
+        }
