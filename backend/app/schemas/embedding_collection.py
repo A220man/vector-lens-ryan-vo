@@ -8,7 +8,7 @@ class EmbeddingCollectionCreate(BaseModel):
     name: str = Field(..., min_length=1, description="Collection name")
     description: Optional[str] = Field(None, max_length=500, description="Optional description")
     vector_dimension: int = Field(384, ge=1, description="Vector dimension size")
-    file_format: Optional[str] = Field(None, max_length=50, description="File format (npy, nparquet, json)")
+    format: Optional[str] = Field(None, max_length=50, description="File format (npy, nparquet, json)")
 
 
 class EmbeddingCollectionUpdate(BaseModel):
